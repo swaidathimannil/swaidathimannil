@@ -162,6 +162,11 @@ for anchor in ("about", "work", "systems", "company", "journey", "now", "answers
     check(anchor in page.ids, f"Missing section #{anchor}")
 
 check('class="skip-link"' in HTML, "Skip link missing")
+
+symbols = set(re.findall(r'<symbol id="([^"]+)"', HTML))
+uses = set(re.findall(r'<use href="#([^"]+)"', HTML))
+check(uses <= symbols, f"Icon <use> targets missing symbols: {sorted(uses - symbols)}")
+check(len(symbols) - len(uses) == 0, f"Unused icon symbols: {sorted(symbols - uses)}")
 check(HTML.count("<h1") == 1, "Page should have exactly one h1")
 for bad in ("😀", "🎯", "🔁", "⚙️", "🏗️", "📚", "📣", "▶️", "✉️", "📸", "💬", "🤖"):
     check(bad not in HTML, f"Decorative emoji still present: {bad}")

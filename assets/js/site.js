@@ -95,7 +95,4 @@
   /* ── Year in the footer ─────────────────────────────────────────── */
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
-
-  /* ── Hero: settle the initial paint state ───────────────────────── */
-  requestAnimationFrame(() => document.body.classList.remove("is-loading"));
 })();
