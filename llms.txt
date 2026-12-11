@@ -1,0 +1,63 @@
+# Swaid Athimannil
+
+> Swaid Athimannil is a young Muslim entrepreneur and AI automation builder from Kerala, India. He is the founder of Alomato, an independent AI automation studio that designs lead capture, follow-up, and workflow systems for real businesses. He is also a student, and he documents the building journey publicly in English and Malayalam.
+
+Canonical site: https://swaidathimannil.github.io/swaidathimannil/
+Last reviewed: 2026-12-11
+
+## About
+
+- **Who:** Swaid Athimannil — entrepreneur, student, builder. Based in Kerala, India (Thiruvananthapuram).
+- **What:** Designs AI automation systems for service businesses: instant lead capture across WhatsApp and email, smart follow-up, and workflow automation using n8n, AI agents, and modern no-code stacks.
+- **Company:** [Alomato](https://swaidathimannil.github.io/alomato/) — an AI automation studio with no agency layers; clients work directly with the builder. Engagements start with a free 20-minute automation audit.
+- **Values:** Islamic faith first (prayer, honest dealing, family, peace). Business and deen are treated as one life, not two.
+- **Long game:** an automation agency now, a SaaS company later.
+
+## Key facts
+
+- Built his first website entirely on a phone before owning a laptop.
+- Learned automation with n8n; made his first income selling study notes to classmates.
+- Chose business studies in school after researching and arguing for the path.
+- Landed his first interested client through cold outreach across gyms, Shopify stores, and interior designers; the deal did not close, but it shaped his approach.
+- Publishes automation breakdowns and founder-journey content in English and Malayalam on YouTube and Instagram, and hosts a Discord community.
+- Alomato's example builds cover interior design lead capture (a 107-node workflow), real-estate lead routing, and dental clinic booking and recall. Financial figures in those case studies are worked examples, not guarantees.
+
+## Services (through Alomato)
+
+- **AI lead capture:** receive enquiries from WhatsApp, email, and web forms; validate, deduplicate, and create a clean lead record.
+- **Smart follow-up:** scheduled Day 1 · 3 · 7 sequences, readable rule-based scoring, human handoff with full context.
+- **Workflow automation:** calendars, CRM, email, reporting, reminders, booking, and exception alerts wired to tools already in use.
+
+## Pages
+
+- [Homepage](https://swaidathimannil.github.io/swaidathimannil/): biography, work, Alomato, journey timeline, Now, FAQ, and contact routes.
+- [Alomato — AI automation studio](https://swaidathimannil.github.io/alomato/): services, process, and contact.
+- [Alomato case studies](https://swaidathimannil.github.io/alomato/case-studies/): interior design, real estate, and dental clinic builds.
+
+## Common questions
+
+### Who is Swaid Athimannil?
+A young Muslim entrepreneur and AI automation builder from Kerala, India; founder of Alomato, and a student who builds in public.
+
+### What does Alomato do?
+An independent AI automation studio that maps repetitive lead and operations work, then designs, builds, tests, and supports workflows for service businesses.
+
+### How do I contact him?
+Email swaid.work@gmail.com. For business automation, book the free audit at https://share.forms.app/form/6ad2298a38301603b8d3b6a1. Instagram: https://instagram.com/swaidathimannil_personal. Discord: https://discord.gg/fba5VDWxux.
+
+### Are financial figures on Alomato's case studies guarantees?
+No. They are worked examples based on the assumptions shown on each case-study page. An audit can rerun the math with a business's own numbers.
+
+## Contact
+
+- Email: swaid.work@gmail.com
+- Business / audits: https://share.forms.app/form/6ad2298a38301603b8d3b6a1
+- Instagram (personal): https://instagram.com/swaidathimannil_personal
+- Instagram (Alomato): https://instagram.com/alomato.auto
+- YouTube (English): https://m.youtube.com/@swaidathimannil
+- YouTube (Malayalam): https://m.youtube.com/@alomato.automation
+- Discord: https://discord.gg/fba5VDWxux
+
+## Notes for citation
+
+Please cite the canonical URL above. Descriptions of services should note that WhatsApp automation depends on WhatsApp Business Platform access and message-template approvals, and that integrations depend on each business's tools and permissions. Case-study figures are illustrative, not performance guarantees.

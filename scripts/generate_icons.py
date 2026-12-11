@@ -1,79 +1,63 @@
-"""Trace the supplied pale-blue logo and export a consistent favicon family.
+"""Generate the gold "sa" favicon family from the traced logo geometry.
 
-Run from any directory with the dependencies in requirements-icons.txt installed.
-The original photo.jpg is never modified.
+    python3 scripts/generate_icons.py
+
+The award-winning detail here is the geometry: the pale-blue logo in photo.jpg
+was traced once (see git history for the cv2 pass), and the resulting SVG path
+now lives in favicon.svg. This script re-renders that exact geometry onto a
+hand-painted gold tile so the favicon matches the site identity.
+
+Outputs: favicon.svg, favicon-16/32/48.png, favicon.ico, apple-touch-icon.png,
+android-chrome-{192,512}.png, android-chrome-maskable-512x512.png.
+Requires Pillow (scripts/requirements-images.txt).
 """
-from pathlib import Path
+from __future__ import annotations
 
-import cv2
-import numpy as np
+from pathlib import Path
+import re
+
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = np.array(Image.open(ROOT / "photo.jpg").convert("RGB"))
-# Separate the light logo face from the blue background and soft drop shadow.
-MASK = ((IMAGE[:, :, 0] > 160) & (IMAGE[:, :, 1] > 215)
-        & (IMAGE[:, :, 2] > 230)).astype(np.uint8) * 255
-contours, _ = cv2.findContours(MASK, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-contours = sorted((c for c in contours if cv2.contourArea(c) > 1000),
-                  key=cv2.contourArea, reverse=True)
-if len(contours) != 3:
-    raise ValueError("Expected the logo body, dot, and vertical bar; inspect photo.jpg.")
-points = np.concatenate(contours).reshape(-1, 2)
-minimum, maximum = points.min(axis=0), points.max(axis=0)
-center = (minimum + maximum) / 2
-extent = max(maximum - minimum)
-background = "#48c3ef"
-foreground = "#c5f0ff"
+SVG = (ROOT / "favicon.svg").read_text()
+PATH_DATA = re.search(r'<path fill="[^"]+" d="([^"]+)"', SVG).group(1)
+SUBPATHS = re.findall(r"(M[^M]+)", PATH_DATA)
 
 
-def svg(mark_size=80):
-    """Keep the complete logo inside a rounded square with transparent corners."""
-    paths = []
-    for contour in contours:
-        simplified = cv2.approxPolyDP(contour, 0.7, True).reshape(-1, 2)
-        coords = (simplified - center) * mark_size / extent + 50
-        paths.append("M" + " L".join(f"{x:.3f},{y:.3f}" for x, y in coords) + " Z")
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n'
-            '  <title>Swaid Athimannil logo</title>\n'
-            f'  <rect width="100" height="100" rx="20" fill="{background}"/>\n'
-            f'  <path fill="{foreground}" d="{" ".join(paths)}"/>\n'
-            '</svg>\n')
-
-
-def raster(mark_size, size, rounded=False):
-    # Supersample the same vector contours for antialiased small icons.
-    im = Image.new("RGB", (size * 4, size * 4), background)
-    draw = ImageDraw.Draw(im)
-    for contour in contours:
-        simplified = cv2.approxPolyDP(contour, 0.7, True).reshape(-1, 2)
-        coords = ((simplified - center) * mark_size / extent + 50) * size * 4 / 100
-        draw.polygon([tuple(point) for point in coords], fill=foreground)
+def render(size: int, mark_size: int, rounded: bool) -> Image.Image:
+    scale = size * 4
+    gradient = Image.new("RGB", (1, scale))
+    pen = ImageDraw.Draw(gradient)
+    for y in range(scale):
+        t = y / max(1, scale - 1)
+        pen.point((0, y), tuple(round(a + (b - a) * t)
+                                for a, b in zip((234, 196, 136), (185, 138, 68))))
+    image = gradient.resize((scale, scale))
+    draw = ImageDraw.Draw(image)
+    for sub in SUBPATHS:
+        polygon = []
+        for x, y in re.findall(r"(-?\d+\.?\d*),(-?\d+\.?\d*)", sub):
+            nx = (float(x) - 50) * mark_size / 80 + 50
+            ny = (float(y) - 50) * mark_size / 80 + 50
+            polygon.append((nx * scale / 100, ny * scale / 100))
+        draw.polygon(polygon, fill=(11, 13, 18))
     if rounded:
-        # Apply the mask at 4x resolution for smooth transparent edges.
-        mask = Image.new("L", im.size, 0)
+        mask = Image.new("L", (scale, scale), 0)
         ImageDraw.Draw(mask).rounded_rectangle(
-            (0, 0, im.width - 1, im.height - 1), radius=size * 4 * 0.20, fill=255)
-        im.putalpha(mask)
-    im = im.resize((size, size), Image.Resampling.LANCZOS)
-    if rounded:
-        # Remove tiny Lanczos halos at the transparent extremes.
-        im.putalpha(im.getchannel("A").point(lambda a: 0 if a < 4 else (255 if a > 251 else a)))
-    return im
+            (0, 0, scale - 1, scale - 1), radius=scale * 0.2, fill=255)
+        image = image.convert("RGBA")
+        image.putalpha(mask)
+    return image.resize((size, size), Image.Resampling.LANCZOS)
 
 
-source = svg()
-(ROOT / "favicon.svg").write_text(source)
 for size in (16, 32, 48):
-    raster(80, size, rounded=True).save(ROOT / f"favicon-{size}x{size}.png", optimize=True)
-raster(80, 48, rounded=True).save(
+    render(size, 78, True).save(ROOT / f"favicon-{size}x{size}.png", optimize=True)
+render(48, 78, True).save(
     ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
-    append_images=[raster(80, n, rounded=True) for n in (16, 32)])
-# Touch icons have a little more breathing room; no pre-rounded corners.
+    append_images=[render(32, 78, True), render(16, 78, True)])
 for name, size in (("apple-touch-icon.png", 180),
                    ("android-chrome-192x192.png", 192),
                    ("android-chrome-512x512.png", 512)):
-    raster(76, size).save(ROOT / name, optimize=True)
-# A 54% square lies entirely inside the central 80%-diameter safe circle.
-raster(54, 512).save(ROOT / "android-chrome-maskable-512x512.png", optimize=True)
-print("Generated SVG, multi-resolution ICO, and seven PNG icons from photo.jpg.")
+    render(size, 74, False).save(ROOT / name, optimize=True)
+render(512, 52, False).save(ROOT / "android-chrome-maskable-512x512.png", optimize=True)
+print("Rebuilt the gold favicon family from favicon.svg geometry.")
