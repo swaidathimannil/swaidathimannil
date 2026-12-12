@@ -209,6 +209,19 @@ check(re.search(r'assets/js/site\.js\?v=', HTML) is not None,
       "Script URL needs a cache-busting ?v= token")
 check("white-space: nowrap" in css.split(".nav__brand-text b")[1].split("}")[0],
       "Nav wordmark could wrap and overflow the pill")
+# The nav wordmark is a single non-shrinking flex item: `width: max-content`
+# keeps it at natural width so flex compression can never split the name.
+check(re.search(r"\.nav__brand\s*\{[^}]*width\s*:\s*max-content", css),
+      ".nav__brand needs width:max-content so the wordmark cannot be squeezed")
+check(re.search(r"\.nav__brand-text\s*\{[^}]*flex\s*:\s*none", css),
+      ".nav__brand-text must not shrink inside the nav flex row")
+# The footer brand stacks (icon above text) so the mark is centred in the page,
+# not left-aligned at the start of a flex row.
+footer_brand = re.search(r"\.footer__brand\s*\{([^}]*)\}", css)
+check(footer_brand is not None and "display: grid" in footer_brand.group(1),
+      ".footer__brand must stack icon over text so the mark is centred")
+check(footer_brand is not None and "justify-items: center" in footer_brand.group(1),
+      ".footer__brand must centre its items horizontally")
 
 check((ROOT / "assets/fonts/OFL-PlusJakartaSans.txt").is_file(), "Plus Jakarta Sans licence missing")
 
