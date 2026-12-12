@@ -147,7 +147,9 @@ main:focus { outline: none; }
   width: min(var(--shell), 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
-.shell--narrow { width: min(860px, 100% - 2 * var(--gutter)); }
+/* FAQ uses the standard shell so its left edge lines up with every other
+   section; only the reading column inside is narrower. */
+.shell--narrow > * { max-width: 900px; }
 
 /* ── Type ───────────────────────────────────────────────────────────── */
 h1, h2, h3 { font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; }
@@ -276,12 +278,10 @@ a { text-underline-offset: 0.22em; }
   display: flex; align-items: center; gap: 11px;
   text-decoration: none; flex: none; min-width: 0;
 }
-.nav__brand picture {
-  display: block; flex: none;
-  width: 40px; height: 40px;
-}
 .nav__brand img {
-  width: 40px; height: 40px; border-radius: 50%;
+  flex: 0 0 40px; width: 40px; height: 40px;
+  aspect-ratio: 1; object-fit: cover;
+  border-radius: 50%;
   border: 1px solid var(--line-gold);
   box-shadow: 0 0 0 3px rgba(212, 166, 98, 0.1);
 }
@@ -360,7 +360,7 @@ a { text-underline-offset: 0.22em; }
 @media (max-width: 720px) {
   /* Keep the pill honest on phones: wordmark + tagline, no cramped CTA. */
   .nav__brand { gap: 9px; }
-  .nav__brand picture, .nav__brand img { width: 36px; height: 36px; }
+  .nav__brand img { flex-basis: 36px; width: 36px; height: 36px; }
   .nav__brand-text b { font-size: 0.86rem; }
   .nav__brand-text small { font-size: 0.56rem; letter-spacing: 0.08em; }
 }
@@ -369,7 +369,7 @@ a { text-underline-offset: 0.22em; }
 }
 @media (max-width: 420px) {
   .nav { padding-left: 9px; gap: 6px; }
-  .nav__brand picture, .nav__brand img { width: 34px; height: 34px; }
+  .nav__brand img { flex-basis: 34px; width: 34px; height: 34px; }
   .nav__brand-text b { font-size: 0.8rem; }
   .nav__brand-text small { font-size: 0.54rem; }
 }
@@ -406,29 +406,31 @@ a { text-underline-offset: 0.22em; }
   display: grid; justify-items: start; gap: clamp(19px, 3.2vh, 30px);
   grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 1180px) and (min-height: 720px) {
-  /* A quiet monogram seal anchors the empty art side on wide, tall screens. */
-  .hero__inner { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 48px; }
+@media (min-width: 1320px) and (min-height: 760px) {
+  /* A quiet monogram seal anchors the empty art side on wide, tall screens.
+     Only shown when there is real room, and parked low so it never sits on
+     the headline or on the artwork's bright focal point. */
+  .hero__inner { grid-template-columns: minmax(0, 1fr) 200px; column-gap: 40px; }
   .hero__inner > :not(.hero__portrait) { grid-column: 1; }
   .hero__portrait {
-    grid-column: 2; grid-row: 1 / span 6;
-    align-self: center; justify-self: end;
-    margin-top: -6vh;
+    grid-column: 2; grid-row: 3 / span 3;
+    align-self: start; justify-self: end;
+    margin-top: 0; translate: 0 8vh;
   }
 }
-.hero__portrait { display: none; position: relative; width: 216px; height: 216px; }
-@media (min-width: 1180px) and (min-height: 720px) { .hero__portrait { display: grid; place-items: center; } }
+.hero__portrait { display: none; position: relative; width: 188px; height: 188px; }
+@media (min-width: 1320px) and (min-height: 760px) { .hero__portrait { display: grid; place-items: center; } }
 .hero__portrait-frame {
   position: relative; z-index: 1;
-  width: 168px; height: 168px; border-radius: 50%;
+  width: 148px; height: 148px; border-radius: 50%;
   padding: 5px;
   background: linear-gradient(140deg, rgba(232, 196, 140, 0.9), rgba(169, 122, 53, 0.55) 55%, rgba(232, 196, 140, 0.25));
   box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.85), 0 0 60px -8px rgba(212, 166, 98, 0.28);
 }
-.hero__portrait-frame picture {
-  display: block; width: 100%; height: 100%; border-radius: 50%;
+.hero__portrait-frame img {
+  width: 100%; height: 100%; aspect-ratio: 1;
+  object-fit: cover; border-radius: 50%;
 }
-.hero__portrait-frame img { width: 100%; height: 100%; border-radius: 50%; }
 .hero__portrait-frame img { object-fit: cover; border: 3px solid var(--ink); }
 .hero__portrait-ring {
   position: absolute; inset: 0; border-radius: 50%;
@@ -595,9 +597,9 @@ a { text-underline-offset: 0.22em; }
   padding-bottom: 20px; margin-bottom: 4px;
   border-bottom: 1px solid var(--line);
 }
-.story__figure picture { display: block; flex: none; width: 76px; height: 76px; }
 .story__figure img {
-  width: 76px; height: 76px; border-radius: 50%;
+  flex: 0 0 76px; width: 76px; height: 76px;
+  aspect-ratio: 1; object-fit: cover; border-radius: 50%;
   border: 1px solid var(--line-gold);
   box-shadow: 0 0 0 5px rgba(212, 166, 98, 0.08), 0 16px 30px -14px rgba(0, 0, 0, 0.7);
 }
@@ -802,11 +804,8 @@ a { text-underline-offset: 0.22em; }
     linear-gradient(150deg, #0e0f13, #0a0d14 60%);
 }
 .company__glow {
-  position: absolute; pointer-events: none;
-  width: 420px; height: 420px; right: -140px; top: -180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 166, 98, 0.22), transparent 65%);
-  filter: blur(10px);
+  position: absolute; pointer-events: none; inset: 0;
+  background: radial-gradient(58% 80% at 100% 0%, rgba(212, 166, 98, 0.2), transparent 68%);
 }
 .company__grid {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -986,10 +985,8 @@ a { text-underline-offset: 0.22em; }
   box-shadow: var(--shadow);
   display: grid; gap: 34px;}
 .follow__glow {
-  position: absolute; pointer-events: none; inset: auto -80px -160px auto;
-  width: 380px; height: 380px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(72, 195, 239, 0.12), transparent 62%);
-  filter: blur(14px);
+  position: absolute; pointer-events: none; inset: 0;
+  background: radial-gradient(60% 90% at 100% 100%, rgba(72, 195, 239, 0.1), transparent 70%);
 }
 .follow__head { display: grid; gap: 16px; max-width: 680px; }
 .follow__head h2 {
@@ -1052,8 +1049,11 @@ a { text-underline-offset: 0.22em; }
   display: inline-flex; align-items: center; gap: 12px;
   text-decoration: none; max-width: 100%;
 }
-.footer__brand picture { display: block; flex: none; width: 36px; height: 36px; }
-.footer__brand img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-gold); }
+.footer__brand img {
+  flex: 0 0 36px; width: 36px; height: 36px;
+  aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  border: 1px solid var(--line-gold);
+}
 .footer__brand span { display: grid; text-align: left; gap: 1px; min-width: 0; }
 .footer__brand b { font-size: 0.9rem; white-space: nowrap; }
 .footer__brand small {

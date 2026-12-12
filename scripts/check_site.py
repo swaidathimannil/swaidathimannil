@@ -195,9 +195,18 @@ check(
     not re.search(r"(^|\n)picture\s*\{[^}]*width\s*:\s*100%", css),
     "Global <picture> width rule would squeeze flex-row brand text",
 )
-# Brand rows must pin the logo box and stop the wordmark wrapping.
-for selector in (".nav__brand picture", ".footer__brand picture"):
+# Brand rows must pin the logo box (no <picture> wrappers since v3) and stop wrapping.
+for selector in (".nav__brand img", ".footer__brand img", ".story__figure img"):
     check(selector in css, f"Missing logo sizing rule: {selector}")
+check(not re.search(r"\.(nav__brand|footer__brand|story__figure)\s*img\s*\{[^}]*width\s*:\s*100%", css),
+      "Brand logos must never stretch to 100% width")
+check("<picture>" in HTML or "assets/img/sa-avatar" not in HTML or ".nav__brand img" in css,
+      "Brand logo sizing must be explicit when <picture> wrappers are removed")
+# Cache busting: stylesheet/script URLs must carry a version token.
+check(re.search(r'assets/css/site\.css\?v=', HTML) is not None,
+      "Stylesheet URL needs a cache-busting ?v= token")
+check(re.search(r'assets/js/site\.js\?v=', HTML) is not None,
+      "Script URL needs a cache-busting ?v= token")
 check("white-space: nowrap" in css.split(".nav__brand-text b")[1].split("}")[0],
       "Nav wordmark could wrap and overflow the pill")
 
