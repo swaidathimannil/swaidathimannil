@@ -184,6 +184,23 @@ css = (ROOT / "assets/css/site.css").read_text()
 for font in re.findall(r'url\("\.\./fonts/([^"]+)"\)', css):
     check((ROOT / "assets/fonts" / font).is_file(), f"Missing font: {font}")
 check((ROOT / "assets/fonts/OFL-InstrumentSerif.txt").is_file(), "Instrument Serif licence missing")
+
+# ── CSS structural health (guards layout regressions) ────────────────
+check(css.count("{") == css.count("}"), "Unbalanced CSS braces")
+for line in css.splitlines():
+    if "@media" in line and "{" not in line:
+        ERRORS.append(f"Media query without an opening brace: {line.strip()[:80]}")
+# A bare element selector that stretches <picture> breaks flex rows (nav/footer brand).
+check(
+    not re.search(r"(^|\n)picture\s*\{[^}]*width\s*:\s*100%", css),
+    "Global <picture> width rule would squeeze flex-row brand text",
+)
+# Brand rows must pin the logo box and stop the wordmark wrapping.
+for selector in (".nav__brand picture", ".footer__brand picture"):
+    check(selector in css, f"Missing logo sizing rule: {selector}")
+check("white-space: nowrap" in css.split(".nav__brand-text b")[1].split("}")[0],
+      "Nav wordmark could wrap and overflow the pill")
+
 check((ROOT / "assets/fonts/OFL-PlusJakartaSans.txt").is_file(), "Plus Jakarta Sans licence missing")
 
 if ERRORS:
