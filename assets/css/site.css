@@ -276,11 +276,7 @@ a { text-underline-offset: 0.22em; }
 }
 .nav__brand {
   display: flex; align-items: center; gap: 11px;
-  text-decoration: none; flex: none; min-width: 0;
-  /* The wordmark must never wrap: it is a single flex item with normal
-     min-width so it cannot be compressed below its natural width, and no
-     descendant may introduce a break opportunity. */
-  width: max-content; max-width: 100%;
+  text-decoration: none; flex: none; width: max-content;
 }
 .nav__brand img {
   flex: 0 0 40px; width: 40px; height: 40px;
@@ -289,19 +285,19 @@ a { text-underline-offset: 0.22em; }
   border: 1px solid var(--line-gold);
   box-shadow: 0 0 0 3px rgba(212, 166, 98, 0.1);
 }
+/* Wordmark lockup: name on line 1, tagline on line 2, both flush left. */
 .nav__brand-text {
-  display: grid; align-content: center; line-height: 1.2;
-  grid-template-columns: max-content;
-  flex: none;
+  display: block; flex: none; min-width: 0;
+  line-height: 1.2;
 }
+.nav__brand-text b,
+.nav__brand-text small { display: block; white-space: nowrap; text-align: left; }
 .nav__brand-text b {
   font-size: 0.9rem; font-weight: 700; letter-spacing: -0.01em;
-  white-space: nowrap;
 }
 .nav__brand-text small {
   font-size: 0.62rem; color: var(--muted-2);
   letter-spacing: 0.1em; text-transform: uppercase;
-  white-space: nowrap;
 }
 .nav__links {
   display: flex; align-items: center; gap: 2px;
@@ -1059,19 +1055,18 @@ a { text-underline-offset: 0.22em; }
   text-align: center;
 }
 .footer__brand img {
-  flex: 0 0 36px; width: 36px; height: 36px;
+  flex: none; width: 36px; height: 36px;
   aspect-ratio: 1; object-fit: cover; border-radius: 50%;
   border: 1px solid var(--line-gold);
 }
-.footer__brand span {
+.footer__brand > span {
   display: grid; justify-items: center; gap: 1px;
   min-width: 0; text-align: center;
 }
-.footer__brand b { font-size: 0.9rem; white-space: nowrap; }
+.footer__brand b { display: block; font-size: 0.9rem; white-space: nowrap; }
 .footer__brand small {
-  color: var(--muted-2); font-size: 0.7rem; letter-spacing: 0.06em;
-  text-transform: uppercase; line-height: 1.45;
-  max-width: 28ch; text-wrap: balance;
+  display: block; color: var(--muted-2); font-size: 0.7rem;
+  letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45;
 }
 @media (max-width: 480px) {
       .footer__brand small { font-size: 0.62rem; letter-spacing: 0.04em; }
