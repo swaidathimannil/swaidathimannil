@@ -54,7 +54,42 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-subset.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="assets/css/site.css?v=2026-12-12-6">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12-12-7">
+<!--
+  Critical layout lock for the two brand lockups.
+  Inlined on purpose: these rules must win even if a browser serves a stale
+  copy of site.css. Nav = one line per row, flush left. Footer = mark centred
+  above the text. No external stylesheet can move the logo off-centre again.
+-->
+<style>
+  /* Nav lockup: name on line 1, tagline on line 2, both starting flush left. */
+  .nav__brand { display: flex; align-items: center; gap: 11px; flex: none; width: max-content; }
+  .nav__brand img { flex: 0 0 40px; width: 40px; height: 40px; }
+  .nav__brand-text { display: block; flex: none; min-width: 0; line-height: 1.2; }
+  .nav__brand-text b,
+  .nav__brand-text small { display: block; white-space: nowrap; text-align: left; }
+  .nav__brand-text b { font-size: 0.9rem; font-weight: 700; letter-spacing: -0.01em; }
+  .nav__brand-text small { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Footer lockup: the mark is centred in the page, text stacked beneath it. */
+  .footer__brand { display: grid; justify-items: center; gap: 10px; text-align: center; }
+  .footer__brand img { flex: none; width: 36px; height: 36px; }
+  .footer__brand > span { display: grid; justify-items: center; gap: 1px; text-align: center; }
+  .footer__brand b { display: block; white-space: nowrap; font-size: 0.9rem; }
+  .footer__brand small { display: block; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; }
+
+  @media (max-width: 720px) {
+    .nav__brand { gap: 9px; }
+    .nav__brand img { flex-basis: 36px; width: 36px; height: 36px; }
+    .nav__brand-text b { font-size: 0.86rem; }
+    .nav__brand-text small { font-size: 0.56rem; letter-spacing: 0.08em; }
+  }
+  @media (max-width: 420px) {
+    .nav__brand img { flex-basis: 34px; width: 34px; height: 34px; }
+    .nav__brand-text b { font-size: 0.8rem; }
+    .nav__brand-text small { font-size: 0.54rem; }
+  }
+</style>
 
 <script type="application/ld+json">
 {
@@ -791,6 +826,6 @@
   <a class="btn btn--gold" href="https://share.forms.app/form/6ad2298a38301603b8d3b6a1" target="_blank" rel="noopener">Book with Alomato <svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
 </div>
 
-<script src="assets/js/site.js?v=2026-12-12-6" defer></script>
+<script src="assets/js/site.js?v=2026-12-12-7" defer></script>
 </body>
 </html>
