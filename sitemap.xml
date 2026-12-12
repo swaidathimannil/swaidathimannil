@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://swaidathimannil.github.io/swaidathimannil/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://swaidathimannil.github.io/swaidathimannil/assets/img/og/og-home.jpg</image:loc>
+      <image:title>Swaid Athimannil — Building with faith, systems &amp; patience</image:title>
+      <image:caption>Gold silk ribbons on obsidian with the Swaid Athimannil tagline.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://swaidathimannil.github.io/swaidathimannil/assets/img/work/case-interior-2560.webp</image:loc>
+      <image:title>Alomato case study — interior design WhatsApp lead engine</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://swaidathimannil.github.io/swaidathimannil/assets/img/work/case-estate-2560.webp</image:loc>
+      <image:title>Alomato case study — real estate lead capture and routing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://swaidathimannil.github.io/swaidathimannil/assets/img/work/case-dental-2560.webp</image:loc>
+      <image:title>Alomato case study — dental clinic booking and recall</image:title>
+    </image:image>
+  </url>
+</urlset>

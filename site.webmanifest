@@ -1,15 +1,23 @@
 {
   "id": "./",
-  "name": "Swaid Athimannil",
+  "name": "Swaid Athimannil — Entrepreneur & AI Automation Builder",
   "short_name": "Swaid",
-  "description": "Muslim entrepreneur and AI automation builder — building and learning in public.",
+  "description": "Young Muslim entrepreneur from Kerala, India. Founder of Alomato — AI automation systems for real businesses, built in public.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
-  "theme_color": "#48c3ef",
-  "background_color": "#f6f9fc",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#06080d",
+  "background_color": "#06080d",
+  "categories": ["business", "technology", "productivity"],
   "icons": [
+    {
+      "src": "favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "android-chrome-192x192.png",
       "sizes": "192x192",
@@ -27,6 +35,25 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Work with Alomato",
+      "short_name": "Alomato",
+      "url": "https://swaidathimannil.github.io/alomato/",
+      "icons": [{ "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Book a free audit",
+      "short_name": "Audit",
+      "url": "https://share.forms.app/form/6ad2298a38301603b8d3b6a1"
     }
   ]
 }

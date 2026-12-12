@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Swaid Athimannil — Building with faith, systems &amp; patience</title>
+    <link>https://swaidathimannil.github.io/swaidathimannil/</link>
+    <description>Journey notes from Swaid Athimannil: an AI automation builder and founder of Alomato in Kerala, India, building in public.</description>
+    <language>en-GB</language>
+    <lastBuildDate>Thu, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://swaidathimannil.github.io/swaidathimannil/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Now: refining Alomato’s AI automation offer</title>
+      <link>https://swaidathimannil.github.io/swaidathimannil/#now</link>
+      <guid isPermaLink="false">swaidathimannil-now-2026-12</guid>
+      <pubDate>Thu, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Building systems I can demo, not just describe; studying deeper n8n and AI agent patterns; and documenting the process in English and Malayalam.</description>
+    </item>
+    <item>
+      <title>Case study: the 11:47 PM enquiry, answered in 60 seconds</title>
+      <link>https://swaidathimannil.github.io/alomato/case-studies/interior-design.html</link>
+      <guid isPermaLink="false">alomato-interior-2026</guid>
+      <pubDate>Thu, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A 107-node WhatsApp lead engine built through Alomato that catches, qualifies, books, and follows up while a three-person interior studio sleeps.</description>
+    </item>
+    <item>
+      <title>How the Alomato build process works</title>
+      <link>https://swaidathimannil.github.io/alomato/</link>
+      <guid isPermaLink="false">alomato-process-2026</guid>
+      <pubDate>Thu, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Audit, build, launch, support: four steps, no theatre, with the person building the system.</description>
+    </item>
+  </channel>
+</rss>
